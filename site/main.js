@@ -106,7 +106,7 @@
       id: 'bulls_and_cows', name: 'Bulls & Cows', shortTag: 'Deduction',
       tags: ['Paper Notebook', 'Private Code', '3–5 Digits'],
       line: 'Squared paper notebook with pen audio—your secret code stays strictly off the model’s eyes.',
-      views: [{ label: 'Notebook UI', src: 'assets/img/bulls-ui.jpg' }],
+      views: [{ label: 'Notebook UI', src: 'assets/img/bulls-ui.jpg?v=2' }],
     },
   ];
 

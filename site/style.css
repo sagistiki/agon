@@ -434,8 +434,8 @@ h2 {
 
 .hud-cards {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
-  margin-top: -54px; position: relative; z-index: 3;
-  padding: 0 18px;
+  margin-top: 8px; position: relative; z-index: 3;
+  will-change: transform;
 }
 .hud-card {
   padding: 20px 20px 22px; border-radius: 18px;
