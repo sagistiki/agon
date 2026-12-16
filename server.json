@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sagistiki/agon",
+  "title": "Agon",
+  "description": "14 native board, card, story & BYO Flash games in one Rust & Metal macOS window over MCP.",
+  "version": "0.1.0",
+  "websiteUrl": "https://sagistiki.github.io/agon/",
+  "repository": {
+    "url": "https://github.com/sagistiki/agon",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "http://127.0.0.1:7878/mcp"
+    }
+  ]
+}

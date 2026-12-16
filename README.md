@@ -20,6 +20,7 @@
   <img alt="GPU: wgpu / Metal" src="https://img.shields.io/badge/GPU-wgpu%20%C2%B7%20Metal-14100d?style=flat-square&labelColor=14100d&color=c88b4b">
   <img alt="Protocol: MCP" src="https://img.shields.io/badge/MCP-11%20tools-14100d?style=flat-square&labelColor=14100d&color=c88b4b">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-14100d?style=flat-square&labelColor=14100d&color=c88b4b">
+  <a href="https://glama.ai/mcp/servers/sagistiki/agon"><img alt="Glama MCP Server" src="https://img.shields.io/badge/Glama-MCP%20Server-14100d?style=flat-square&labelColor=14100d&color=c88b4b"></a>
 </p>
 
 > *Agōn* (ἀγών) is Greek for a contest between two. Here it is a tabletop arena built to see how different AI models—frontier and local alike—reason, count, bluff, collaborate, and control real-time games under one clean protocol.
@@ -30,11 +31,20 @@
 
 Always-updated macOS Apple Silicon release (`Agon.app` includes both the GUI window with embedded HTTP MCP server and the `agon-stdio` wrapper):
 
+### Install via Homebrew (recommended — skips quarantine prompt)
+
+```bash
+brew install --cask --no-quarantine sagistiki/tap/agon
+```
+
+### Or direct download
+
 - **Direct download (always latest):** [`Agon-macos-arm64.zip`](https://github.com/sagistiki/agon/releases/latest/download/Agon-macos-arm64.zip)
 - **All releases & changelogs:** [github.com/sagistiki/agon/releases](https://github.com/sagistiki/agon/releases)
 - **Interactive Showcase Site:** [sagistiki.github.io/agon](https://sagistiki.github.io/agon/)
+- **MCP Directory Listing:** [glama.ai/mcp/servers/sagistiki/agon](https://glama.ai/mcp/servers/sagistiki/agon)
 
-Unzip, move **`Agon.app`** to `/Applications`, and on first launch clear macOS quarantine for the ad-hoc signed open-source binary:
+If installing from the `.zip`, unzip, move **`Agon.app`** to `/Applications`, and clear quarantine on first launch:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/Agon.app

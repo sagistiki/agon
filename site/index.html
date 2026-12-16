@@ -329,7 +329,14 @@
           </div>
 
           <div class="cmd-row">
-            <span class="cmd-label">First launch (ad-hoc signed):</span>
+            <span class="cmd-label">One-line install via Homebrew (skips quarantine):</span>
+            <div class="cmd-box">
+              <code id="cmd-brew">brew install --cask --no-quarantine sagistiki/tap/agon</code>
+              <button class="copy-btn" data-copy="#cmd-brew">Copy</button>
+            </div>
+          </div>
+          <div class="cmd-row" style="margin-top:10px">
+            <span class="cmd-label">Or after manual .zip download:</span>
             <div class="cmd-box">
               <code id="cmd-xattr">xattr -dr com.apple.quarantine /Applications/Agon.app</code>
               <button class="copy-btn" data-copy="#cmd-xattr">Copy</button>
