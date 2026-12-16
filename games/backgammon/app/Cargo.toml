@@ -1,0 +1,26 @@
+[package]
+name = "agon-backgammon"
+description = "Backgammon for Agon: the board in 2D and 3D, its picture for models, the live game and its record."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+game-luck = { path = "../../../crates/game-luck" }
+game-ui = { path = "../../../crates/game-ui" }
+backgammon-core = { path = "../core" }
+game-mcp = { path = "../../../crates/game-mcp" }
+game-3d = { path = "../../../crates/game-3d" }
+tiny-skia = { version = "0.12", default-features = false, features = ["std", "simd", "png-format"] }
+serde_json = "1"
+game-sound = { path = "../../../crates/game-sound" }
+game-motion = { path = "../../../crates/game-motion" }
+wgpu = "30"
+egui-wgpu = "0.38"
+benthic = "0.5"
+egui = "0.38"
+
+[dev-dependencies]
+benthic-check = "0.5"

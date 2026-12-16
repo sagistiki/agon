@@ -1,0 +1,20 @@
+[workspace]
+members = ["crates/game-mcp", "crates/game-3d", "crates/game-sound", "crates/game-motion", "crates/game-cards", "crates/game-ui", "crates/game-luck", "games/chess/core", "games/chess/app", "games/backgammon/core", "games/backgammon/app", "games/checkers/core", "games/checkers/app", "games/sea-battle/core", "games/sea-battle/app", "games/four-in-a-row/core", "games/four-in-a-row/app", "games/poker/core", "games/poker/app", "games/durak/core", "games/durak/app", "games/mancala/core", "games/mancala/app", "games/bulls-and-cows/core", "games/bulls-and-cows/app", "games/dots-and-boxes/core", "games/dots-and-boxes/app", "games/hex/core", "games/hex/app", "games/go/core", "games/go/app", "games/flash/app", "games/visual-novel/core", "games/visual-novel/app", "app"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+version = "0.1.0"
+
+# One profile for build, run and test: optimised, no debug info, no incremental cache.
+# The target folder stays small (the disk on this machine fills easily).
+[profile.dev]
+opt-level = 2
+debug = false
+incremental = false
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false

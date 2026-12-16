@@ -1,0 +1,27 @@
+target/
+.DS_Store
+__pycache__/
+scripts/out/
+
+# Raw card artwork sheets & generated cut/deck folders (the embedded runtime
+# assets live in crates/game-cards/assets/).
+art/cards/cut/
+art/cards/deck/
+art/cards/drafts/
+art/cards/sheet/
+
+# Raw dev look-exploration renders, audio previews & internal notes
+# (optimized showcase assets live in site/assets/img/).
+docs/looks/
+docs/research/
+docs/superpowers/
+docs/*.wav
+docs/*.mp3
+
+# User-supplied Flash movies & save files are never committed to the repository.
+*.swf
+*.sol
+
+# Built app bundles and release archives (published via GitHub Releases)
+dist/
+.superpowers/

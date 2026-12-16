@@ -1,0 +1,8 @@
+[package]
+name = "four-in-a-row-core"
+description = "The rules of four in a row: seven columns, six rows, discs dropped in turn, four in a line wins."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false

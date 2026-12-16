@@ -1,0 +1,11 @@
+[package]
+name = "sea-battle-core"
+description = "The rules of sea battle: two hidden fleets on 10x10 waters, shot by shot, in two fleets (the classic five ships, or ten ships as played on paper)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+game-luck = { path = "../../../crates/game-luck" }

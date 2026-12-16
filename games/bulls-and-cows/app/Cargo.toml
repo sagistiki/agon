@@ -1,0 +1,23 @@
+[package]
+name = "agon-bulls"
+description = "Bulls and Cows for Agon: the notebook page, the codes held by Agon, the model's side."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+bulls-core = { path = "../core" }
+game-mcp = { path = "../../../crates/game-mcp" }
+game-ui = { path = "../../../crates/game-ui" }
+game-sound = { path = "../../../crates/game-sound" }
+game-motion = { path = "../../../crates/game-motion" }
+game-luck = { path = "../../../crates/game-luck" }
+tiny-skia = { version = "0.12", default-features = false, features = ["std", "simd", "png-format"] }
+serde_json = "1"
+benthic = "0.5"
+egui = "0.38"
+
+[dev-dependencies]
+benthic-check = "0.5"

@@ -1,0 +1,27 @@
+[package]
+name = "agon-poker"
+description = "Hold'em for two to six in Agon: the felt table in 2D and 3D with the models by the rim, the cards and chips, the dealer, the live game with a seat per model, and its record."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+game-luck = { path = "../../../crates/game-luck" }
+game-ui = { path = "../../../crates/game-ui" }
+poker-core = { path = "../core" }
+game-mcp = { path = "../../../crates/game-mcp" }
+game-3d = { path = "../../../crates/game-3d" }
+game-sound = { path = "../../../crates/game-sound" }
+game-motion = { path = "../../../crates/game-motion" }
+game-cards = { path = "../../../crates/game-cards" }
+tiny-skia = { version = "0.12", default-features = false, features = ["std", "simd", "png-format"] }
+serde_json = "1"
+wgpu = "30"
+egui-wgpu = "0.38"
+benthic = "0.5"
+egui = "0.38"
+
+[dev-dependencies]
+benthic-check = "0.5"

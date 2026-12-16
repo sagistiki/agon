@@ -1,0 +1,8 @@
+[package]
+name = "game-motion"
+description = "How things move in the games: easing, a line of moves played one after another, and the throw of a die. No picture of its own: the flat boards and the 3D ones both read it."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false

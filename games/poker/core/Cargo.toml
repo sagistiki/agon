@@ -1,0 +1,11 @@
+[package]
+name = "poker-core"
+description = "Heads-up no-limit Texas hold'em: the deck, the dealer, blinds, betting, all-in, the showdown and hand ranking, over a match of equal stacks."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+game-luck = { path = "../../../crates/game-luck" }

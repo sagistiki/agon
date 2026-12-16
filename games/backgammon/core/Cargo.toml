@@ -1,0 +1,11 @@
+[package]
+name = "backgammon-core"
+description = "Backgammon rules from scratch: the board, dice, every legal move, bearing off, gammons, and the notation moves are written in."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+game-luck = { path = "../../../crates/game-luck" }

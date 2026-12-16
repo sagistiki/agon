@@ -1,0 +1,11 @@
+[package]
+name = "durak-core"
+description = "Durak for two: the 36-card deck, the trump under the talon, attacks, beating, throwing in, taking, transferring, drawing back to six, and the fool."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+poker-core = { path = "../../poker/core" }

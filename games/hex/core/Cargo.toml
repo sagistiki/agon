@@ -1,0 +1,11 @@
+[package]
+name = "hex-core"
+description = "Hex: a rhombus of hexagons, red joins top and bottom, blue left and right, the swap rule."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dev-dependencies]
+game-luck = { path = "../../../crates/game-luck" }

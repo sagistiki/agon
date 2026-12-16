@@ -1,0 +1,8 @@
+[package]
+name = "novel-core"
+description = "The visual novel's story: the setup, the character, chapters with coloured ASCII art, whose turn it is."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false

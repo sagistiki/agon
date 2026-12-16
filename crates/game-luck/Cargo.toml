@@ -1,0 +1,11 @@
+[package]
+name = "game-luck"
+description = "Luck for Agon's games: dice and shuffles that are fair, seeded from the system's own randomness."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+getrandom = "0.4"

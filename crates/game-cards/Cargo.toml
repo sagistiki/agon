@@ -1,0 +1,12 @@
+[package]
+name = "game-cards"
+description = "The Agon deck for the card games: 52 faces, the red lattice back, chips and the felt table, drawn by scripts/cards.py and embedded as PNG."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+game-3d = { path = "../game-3d" }
+tiny-skia = { version = "0.12", default-features = false, features = ["std", "simd", "png-format"] }

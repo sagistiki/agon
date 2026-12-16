@@ -1,0 +1,11 @@
+[package]
+name = "go-core"
+description = "Go under Chinese rules: captures, positional superko, no suicide, area scoring with komi, handicap, Benson's unconditional life, an ownership estimate from playouts, the dead-stone proposal, SGF."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+game-luck = { path = "../../../crates/game-luck" }

@@ -1,0 +1,11 @@
+[package]
+name = "dots-core"
+description = "Dots and Boxes: lines between dots, a box to whoever closes it and another line for them, most boxes wins."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dev-dependencies]
+game-luck = { path = "../../../crates/game-luck" }

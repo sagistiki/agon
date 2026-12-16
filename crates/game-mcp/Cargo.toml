@@ -1,0 +1,11 @@
+[package]
+name = "game-mcp"
+description = "A small Model Context Protocol server written from scratch, for games a model plays against a person: JSON-RPC, tools, Streamable HTTP and stdio."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+serde_json = "1"

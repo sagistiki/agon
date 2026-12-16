@@ -1,0 +1,8 @@
+[package]
+name = "mancala-core"
+description = "Mancala (Kalah): six pits a side and a store at each end, sowing, another turn in your own store, captures from the empty pit, the end when a side is empty."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false

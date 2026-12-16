@@ -1,0 +1,16 @@
+[package]
+name = "game-ui"
+description = "What every Agon game screen shares: the seat in the top bar, to connect a model and to let it go."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+game-mcp = { path = "../game-mcp" }
+benthic = "0.5"
+egui = "0.38"
+
+[dev-dependencies]
+benthic-check = "0.5"

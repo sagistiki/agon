@@ -1,0 +1,11 @@
+[package]
+name = "game-sound"
+description = "The sounds of the games, made with Tymbal and embedded as WAV, played through the default output."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+rodio = { version = "0.23", default-features = false, features = ["playback"] }

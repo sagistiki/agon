@@ -1,0 +1,8 @@
+[package]
+name = "checkers-core"
+description = "The rules of checkers on an 8x8 board, in two ways of playing: flying kings (as most people play it in Israel) and English checkers."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false

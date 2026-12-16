@@ -1,0 +1,52 @@
+[package]
+name = "agon"
+description = "Agon: small thinking games a person plays against a model, with a home screen, one live game, and an MCP server inside."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+default-run = "agon"
+
+[dependencies]
+mcp-chess = { path = "../games/chess/app" }
+chess-core = { path = "../games/chess/core" }
+agon-backgammon = { path = "../games/backgammon/app" }
+backgammon-core = { path = "../games/backgammon/core" }
+agon-checkers = { path = "../games/checkers/app" }
+checkers-core = { path = "../games/checkers/core" }
+agon-sea-battle = { path = "../games/sea-battle/app" }
+sea-battle-core = { path = "../games/sea-battle/core" }
+agon-four-in-a-row = { path = "../games/four-in-a-row/app" }
+agon-poker = { path = "../games/poker/app" }
+poker-core = { path = "../games/poker/core" }
+agon-durak = { path = "../games/durak/app" }
+durak-core = { path = "../games/durak/core" }
+game-ui = { path = "../crates/game-ui" }
+agon-hex = { path = "../games/hex/app" }
+hex-core = { path = "../games/hex/core" }
+agon-go = { path = "../games/go/app" }
+go-core = { path = "../games/go/core" }
+agon-dots = { path = "../games/dots-and-boxes/app" }
+dots-core = { path = "../games/dots-and-boxes/core" }
+agon-bulls = { path = "../games/bulls-and-cows/app" }
+bulls-core = { path = "../games/bulls-and-cows/core" }
+agon-flash = { path = "../games/flash/app" }
+agon-novel = { path = "../games/visual-novel/app" }
+novel-core = { path = "../games/visual-novel/core" }
+agon-mancala = { path = "../games/mancala/app" }
+mancala-core = { path = "../games/mancala/core" }
+four-in-a-row-core = { path = "../games/four-in-a-row/core" }
+game-mcp = { path = "../crates/game-mcp" }
+game-3d = { path = "../crates/game-3d" }
+benthic = "0.5"
+eframe = { version = "0.38", default-features = false, features = ["wgpu", "accesskit", "default_fonts", "clipboard"] }
+egui = "0.38"
+egui-wgpu = "0.38"
+wgpu = "30"
+serde_json = "1"
+tiny-skia = { version = "0.12", default-features = false, features = ["std", "simd", "png-format"] }
+
+[dev-dependencies]
+benthic-check = "0.5"
+egui_kittest = { version = "0.38", features = ["wgpu", "snapshot"] }

@@ -1,0 +1,8 @@
+[package]
+name = "bulls-core"
+description = "Bulls and Cows: two secret codes of different digits, guesses answered in bulls and cows, the starter's last-guess rule."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false

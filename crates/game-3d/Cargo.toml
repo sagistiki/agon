@@ -1,0 +1,16 @@
+[package]
+name = "game-3d"
+description = "A small 3D board renderer every game of the series shares: meshes made in code, a camera that tilts from a top view to an isometric one and turns, soft shadows."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+wgpu = "30"
+bytemuck = { version = "1", features = ["derive"] }
+pollster = "1"
+
+[dev-dependencies]
+tiny-skia = { version = "0.12", default-features = false, features = ["std", "png-format"] }

@@ -1,0 +1,10 @@
+[package]
+name = "chess-core"
+description = "Chess rules from scratch: legal moves, check, mate, draws, FEN, SAN and PGN."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
