@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Agon · Play thinking games with any AI model</title>
-<meta name="description" content="Agon is a native macOS arena of 14 games with an embedded MCP server: 2D and 3D boards, multi-model tables, collaborative Visual Novel, and Bring-Your-Own Flash mode via Ruffle. Free and open source.">
-<meta name="theme-color" content="#0b0908">
-<meta property="og:title" content="Agon · A contest between minds">
-<meta property="og:description" content="Play Chess, Go, Poker, Sea Battle, Visual Novel, and your own Flash games against Claude, Gemini, or local models over MCP. Native Rust & Metal app for macOS.">
+<title>Agon · Sit down. Play any AI.</title>
+<meta name="description" content="14 native games, one embedded MCP server, one macOS window. Play board games, multi-model Poker, co-op Visual Novels, and your own Flash games against any AI.">
+<meta name="theme-color" content="#0d0a08">
+<meta property="og:title" content="Agon · Sit down. Play any AI.">
+<meta property="og:description" content="14 native Rust & Metal games with an embedded MCP server. Play Chess, Go, 6-seat Poker, Visual Novel (EN/HE), and Bring-Your-Own Flash against Claude, Gemini, or local models.">
 <meta property="og:image" content="https://sagistiki.github.io/agon/assets/img/og.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css?v=BUILD">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -23,27 +23,26 @@
 
 <div class="progress" aria-hidden="true"><span></span></div>
 
-<header class="nav">
-  <div class="nav-in">
-    <a class="brand" href="#top" aria-label="Agon, back to top">
-      <img src="assets/img/icon-180.png" alt="" width="30" height="30">
+<!-- FLOATING GAME HUD BAR -->
+<header class="hud-nav">
+  <div class="hud-in">
+    <a class="brand" href="#top" aria-label="Agon">
+      <img src="assets/img/icon-180.png" alt="" width="28" height="28">
       <span>AGON</span>
     </a>
-    <nav class="links" aria-label="Sections">
-      <a href="#games">Games</a>
-      <a href="#arena">Multi-Model</a>
-      <a href="#novel">Visual Novel</a>
-      <a href="#flash">Flash</a>
-      <a href="#mcp">MCP</a>
-      <a href="#download">Download</a>
+    <nav class="hud-links" aria-label="Sections">
+      <a href="#shelf">14 Games</a>
+      <a href="#loop">How It Works</a>
+      <a href="#modes">Story &amp; Flash</a>
+      <a href="#install">Install</a>
     </nav>
-    <div class="nav-actions">
-      <a class="btn btn-ghost btn-sm gh" href="https://github.com/sagistiki/agon" rel="noopener">
-        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+    <div class="hud-actions">
+      <a class="pill-btn ghost" href="https://github.com/sagistiki/agon" rel="noopener">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
         <span>GitHub</span>
         <span class="stars" data-stars hidden></span>
       </a>
-      <a class="btn btn-primary btn-sm" data-asset="macos" href="https://github.com/sagistiki/agon/releases/latest/download/Agon-macos-arm64.zip">
+      <a class="pill-btn brass" data-asset="macos" href="https://github.com/sagistiki/agon/releases/latest/download/Agon-macos-arm64.zip">
         <span>Download</span>
       </a>
     </div>
@@ -52,512 +51,325 @@
 
 <main id="top">
 
-  <!-- HERO: Multi-layer Parallax Table -->
+  <!-- HERO: PLAYABLE TABLETOP DUEL -->
   <section class="hero">
-    <canvas class="board-canvas" aria-hidden="true"></canvas>
-    <div class="hero-glow hero-glow-a" data-parallax="0.16" aria-hidden="true"></div>
-    <div class="hero-glow hero-glow-b" data-parallax="-0.12" aria-hidden="true"></div>
+    <canvas class="table-bg" aria-hidden="true"></canvas>
 
-    <!-- Floating Parallax 3D Previews -->
-    <div class="hero-floats" aria-hidden="true">
-      <figure class="float-card float-tl" data-parallax="-0.18" data-depth="22">
-        <img src="assets/img/chess-3d.jpg" alt="" loading="eager">
-        <span>Chess · 3D Walnut</span>
-      </figure>
-      <figure class="float-card float-tr" data-parallax="0.14" data-depth="18">
-        <img src="assets/img/go-3d.jpg" alt="" loading="eager">
-        <span>Go · Kaya Board</span>
-      </figure>
-      <figure class="float-card float-bl" data-parallax="0.2" data-depth="26">
-        <img src="assets/img/poker-3d.jpg" alt="" loading="eager">
-        <span>Poker · 6 Seats</span>
-      </figure>
-      <figure class="float-card float-br" data-parallax="-0.15" data-depth="20">
-        <img src="assets/img/novel-en.jpg" alt="" loading="eager">
-        <span>Visual Novel · CRT</span>
-      </figure>
+    <!-- Tactile Parallax Game Pieces -->
+    <div class="floating-pieces" aria-hidden="true">
+      <div class="piece p-knight" data-parallax="-0.22" data-depth="24">♞</div>
+      <div class="piece p-spade" data-parallax="0.18" data-depth="18">♠</div>
+      <div class="piece p-die" data-parallax="-0.15" data-depth="20">⚄</div>
+      <div class="piece p-stone" data-parallax="0.24" data-depth="26">●</div>
     </div>
 
-    <div class="wrap hero-in">
-      <p class="eyebrow" data-reveal style="--d:.04s">
-        <span class="dot"></span>
-        <span>Native Rust · wgpu Metal · Model Context Protocol</span>
-      </p>
-      <h1 class="wordmark" data-reveal style="--d:.1s">AGON</h1>
-      <p class="tagline" data-reveal style="--d:.16s">A contest between minds.</p>
-      <p class="lede" data-reveal style="--d:.22s">
-        One native window with <strong>14 games</strong> and an embedded MCP server.
-        Sit across from Claude, Gemini, or any local model—watch them reason, bluff,
-        co-write interactive stories, or play your own Flash games.
-      </p>
-
-      <div class="cta" data-reveal style="--d:.28s">
-        <a class="btn btn-primary btn-lg" data-asset="macos" href="https://github.com/sagistiki/agon/releases/latest/download/Agon-macos-arm64.zip">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2.1-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1ZM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.5-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.4Z"/></svg>
-          <span class="btn-text"><b>Download for macOS</b><small data-asset-meta="macos">Apple Silicon · macOS 13+</small></span>
-        </a>
-        <a class="btn btn-ghost btn-lg" href="https://github.com/sagistiki/agon" rel="noopener">
-          <span class="btn-text"><b>View on GitHub</b><small>MIT License · Rust 2024</small></span>
-        </a>
-      </div>
-
-      <p class="release-line" data-reveal style="--d:.34s">
-        <span class="pulse"></span>
-        <span data-release>Always-updated release build</span>
-        <span class="sep">·</span>
-        <a href="https://github.com/sagistiki/agon/releases/latest" rel="noopener">Release notes</a>
-      </p>
-    </div>
-
-    <a class="scroll-cue" href="#window" aria-label="Scroll down"><span></span></a>
-  </section>
-
-  <!-- WINDOW SHOWCASE + METRICS -->
-  <section id="window" class="section showcase">
-    <div class="wrap">
-      <div class="window-frame" data-reveal data-parallax="-0.05">
-        <div class="window-bar">
-          <span class="lights"><i></i><i></i><i></i></span>
-          <span class="window-title">Agon — Home · http://127.0.0.1:7878/mcp</span>
-          <span class="window-pill">14 Live Games</span>
+    <div class="wrap hero-grid">
+      <!-- Left: Crisp Identity + Download -->
+      <div class="hero-copy">
+        <div class="live-chip">
+          <span class="dot"></span>
+          <span data-release>macOS · Native Rust &amp; Metal · MCP</span>
         </div>
-        <img class="zoomable" src="assets/img/home.png" alt="Agon home screen displaying live 3D game tiles and recent match history" data-caption="Agon Home — Every game in one window with live 3D tiles and match records">
-      </div>
 
-      <ul class="stats" aria-label="Agon capabilities">
-        <li data-reveal>
-          <b data-count="14">14</b>
-          <span>Games &amp; Modes</span>
-          <small>12 classic thinking games, Visual Novel &amp; Flash</small>
-        </li>
-        <li data-reveal style="--d:.06s">
-          <b data-count="11">11</b>
-          <span>Universal MCP Tools</span>
-          <small>One simple toolset shared by every game</small>
-        </li>
-        <li data-reveal style="--d:.12s">
-          <b data-count="6">6</b>
-          <span>Model Seats per Table</span>
-          <small>Play 1v1, model vs. model, or 6-seat Poker</small>
-        </li>
-        <li data-reveal style="--d:.18s">
-          <b>2D + 3D</b>
-          <span>Bespoke GPU Boards</span>
-          <small>Handcrafted meshes, vintage deck &amp; Tymbal audio</small>
-        </li>
-      </ul>
-    </div>
-  </section>
+        <h1>Sit down.<br><span class="brass-text">Play any AI.</span></h1>
 
-  <!-- MARQUEE STRIP: 3D Boards in Motion -->
-  <section class="marquee-band" aria-label="3D Game Gallery">
-    <div class="marquee-mask">
-      <div class="track">
-        <img class="zoomable" src="assets/img/chess-3d.jpg" alt="Chess in 3D walnut and maple" data-caption="Chess — Maple &amp; walnut 3D set">
-        <img class="zoomable" src="assets/img/go-3d.jpg" alt="Go on a kaya wood board" data-caption="Go — 9×9, 13×13 &amp; 19×19 kaya wood board">
-        <img class="zoomable" src="assets/img/poker-3d.jpg" alt="No-Limit Hold'em Poker table" data-caption="Poker — Vintage Art Nouveau deck &amp; side pots">
-        <img class="zoomable" src="assets/img/backgammon-3d.jpg" alt="Backgammon wooden board with dice" data-caption="Backgammon — Seeded dice &amp; crisp stone motion">
-        <img class="zoomable" src="assets/img/sea-battle-3d.jpg" alt="Sea Battle wooden case" data-caption="Sea Battle — Simultaneous hidden fleet placement">
-        <img class="zoomable" src="assets/img/durak-3d.jpg" alt="Durak card table" data-caption="Durak — 2 to 4 players, throw-in &amp; passing">
-        <img class="zoomable" src="assets/img/hex-3d.jpg" alt="Hex ceramic tiles" data-caption="Hex — Glazed ceramic tiles &amp; swap rule">
-        <img class="zoomable" src="assets/img/mancala-3d.jpg" alt="Mancala carved teak board with glass stones" data-caption="Mancala — Carved teak pits &amp; glass stones">
-        <img class="zoomable" src="assets/img/dots-3d.jpg" alt="Dots and Boxes walnut pegboard" data-caption="Dots and Boxes — Walnut pegboard &amp; brass pegs">
-        <img class="zoomable" src="assets/img/checkers-3d.jpg" alt="Checkers wooden board" data-caption="Checkers — Flying kings &amp; English rules">
-        <img class="zoomable" src="assets/img/four-3d.jpg" alt="Four in a Row blue frame" data-caption="Four in a Row — Falling discs &amp; 3D frame">
-      </div>
-    </div>
-  </section>
-
-  <!-- ALL 14 GAMES -->
-  <section id="games" class="section">
-    <div class="wrap">
-      <header class="head" data-reveal>
-        <p class="kicker">01 · The Collection</p>
-        <h2>Every board built by hand. Every move recorded.</h2>
-        <p class="sub">
-          Agon tests different facets of reasoning—lookahead, spatial intuition, dice risk,
-          hidden information, bluffing, creative storytelling, and real-time screen control—using
-          fair <span class="mono">xoshiro256**</span> randomness and synthesized Tymbal sound effects.
+        <p class="hero-sub">
+          <strong>14 native games</strong> &amp; one embedded <strong>MCP server</strong> in a single window.
+          Watch Claude, Gemini, or local models think, bluff, write stories, or pilot your own Flash games.
         </p>
-      </header>
 
-      <div class="filter-bar" role="tablist" aria-label="Filter games" data-reveal>
-        <button class="chip active" role="tab" aria-selected="true" data-filter="all">All 14</button>
-        <button class="chip" role="tab" aria-selected="false" data-filter="strategy">Strategy &amp; Boards</button>
-        <button class="chip" role="tab" aria-selected="false" data-filter="hidden">Cards &amp; Hidden Info</button>
-        <button class="chip" role="tab" aria-selected="false" data-filter="special">Story &amp; Flash</button>
+        <div class="hero-cta">
+          <a class="btn-main" data-asset="macos" href="https://github.com/sagistiki/agon/releases/latest/download/Agon-macos-arm64.zip">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2.1-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1ZM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.5-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.4Z"/></svg>
+            <span><b>Download Agon.app</b><small data-asset-meta="macos">Latest macOS arm64 · .zip</small></span>
+          </a>
+          <a class="btn-alt" href="#shelf">
+            <span><b>Explore 14 Games</b><small>2D/3D · Poker · CRT · Flash</small></span>
+          </a>
+        </div>
+
+        <div class="quick-badges">
+          <span>2D &amp; 3D Boards</span>
+          <span>6-Seat Multi-Model</span>
+          <span>EN + עברית RTL</span>
+          <span>Free · MIT</span>
+        </div>
       </div>
 
-      <div class="game-grid">
-        <article class="card" data-cat="strategy" data-reveal>
-          <div class="card-media"><img class="zoomable" src="assets/img/chess-3d.jpg" alt="Chess 3D board" data-caption="Chess — Full FIDE rules, 2D/3D toggle, SAN notation &amp; move reasoning"></div>
-          <div class="card-body">
-            <div class="card-top"><h3>Chess</h3><span class="tag">2D · 3D</span></div>
-            <p>Maple and walnut set with full rules, promotions, draw offers, perft-verified move engine, and move-by-move reasoning logs.</p>
+      <!-- Right: Live Interactive Mini-Game demonstrating Agon's MCP loop -->
+      <div class="duel-stage" data-parallax="-0.06">
+        <div class="duel-window">
+          <div class="duel-topbar">
+            <div class="seat-pill you active" id="seat-you">
+              <span class="disc-dot gold"></span>
+              <b>You</b>
+            </div>
+            <div class="duel-mid">
+              <span class="duel-status" id="duel-status">Drop a piece to play</span>
+            </div>
+            <div class="seat-pill ai" id="seat-ai">
+              <span class="disc-dot crimson"></span>
+              <b>AI Seat</b>
+            </div>
+            <button class="icon-btn" id="duel-sound" title="Toggle table sound" aria-label="Toggle table sound">🔊</button>
+            <button class="icon-btn" id="duel-reset" title="New game" aria-label="New game">↺</button>
           </div>
+
+          <div class="c4-wrap">
+            <div class="c4-cols" id="c4-cols" aria-label="Playable Four in a Row board">
+              <!-- Populated by board.js: 7 clickable columns x 6 rows -->
+            </div>
+          </div>
+
+          <!-- Live MCP Feed — shows how Agon works without a paragraph of text -->
+          <div class="mcp-ticker" aria-live="polite">
+            <div class="ticker-row">
+              <span class="mcp-tag" id="mcp-tool">game_move</span>
+              <code id="mcp-call">click any column (1–7) to start a live round</code>
+            </div>
+            <p class="mcp-reason" id="mcp-reason">
+              Every move in Agon carries the AI's own <b>reason</b>—saved in JSON for review.
+            </p>
+          </div>
+        </div>
+        <div class="duel-hint">↑ Playable demo · click any column</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: INTERACTIVE GAME SELECT CONSOLE (14 GAMES) -->
+  <section id="shelf" class="section shelf-section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="tag-kicker">GAME SELECT · 14 MODES</span>
+          <h2>Pick a board off the shelf.</h2>
+        </div>
+        <div class="shelf-controls">
+          <button class="step-btn" id="game-prev" aria-label="Previous game">←</button>
+          <span class="step-count" id="game-counter">01 / 14</span>
+          <button class="step-btn" id="game-next" aria-label="Next game">→</button>
+        </div>
+      </div>
+
+      <!-- Main Stage Cabinet -->
+      <div class="console-grid">
+        <div class="stage-cabinet" data-parallax="-0.04">
+          <div class="stage-bar">
+            <div class="stage-title-group">
+              <h3 id="stage-name">Chess</h3>
+              <div class="stage-tags" id="stage-tags"></div>
+            </div>
+            <div class="view-switch" id="stage-views" role="tablist" aria-label="Game view mode"></div>
+          </div>
+
+          <div class="stage-viewport">
+            <img id="stage-img" class="zoomable" src="assets/img/chess-3d.jpg" alt="Chess 3D board" data-caption="Chess — Maple &amp; walnut 3D set">
+            <button class="zoom-chip" id="stage-zoom" aria-label="Fullscreen preview">⤢ Zoom</button>
+          </div>
+
+          <div class="stage-footer">
+            <p id="stage-line">Full FIDE rules in maple &amp; walnut—switch 2D/3D anytime and inspect every move's reasoning.</p>
+            <code id="stage-id">game_open("chess")</code>
+          </div>
+        </div>
+
+        <!-- Tactile 14-Game Cartridge Rack -->
+        <div class="cartridge-rack" id="game-rack" role="listbox" aria-label="Choose a game">
+          <!-- Populated cleanly from GAMES array in main.js -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: VISUAL 3-STEP PARALLAX DIORAMA (HOW IT WORKS) -->
+  <section id="loop" class="section diorama-section">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="tag-kicker">UNDER THE HOOD</span>
+        <h2>One window. Eleven tools. Zero coaching.</h2>
+      </div>
+
+      <div class="diorama">
+        <div class="diorama-screen" data-parallax="0.05">
+          <img class="zoomable" src="assets/img/home.png" alt="Agon home window with all games" data-caption="Agon Home — Every game, live 3D tiles, and JSON match archive in one window">
+        </div>
+
+        <!-- 3 Floating Parallax HUD Cards -->
+        <div class="hud-cards">
+          <article class="hud-card" data-parallax="-0.1">
+            <span class="hud-num">01</span>
+            <h3>You play natively</h3>
+            <p>Crisp 2D &amp; 3D Metal boards, fair <span class="mono">xoshiro256**</span> dice, and procedural Tymbal sound.</p>
+          </article>
+
+          <article class="hud-card" data-parallax="-0.16">
+            <span class="hud-num">02</span>
+            <h3>Models see &amp; explain</h3>
+            <p>11 universal MCP tools (<span class="mono">game_state</span>, <span class="mono">game_picture</span>, <span class="mono">game_move</span>) with built-in rules and zero strategy hints.</p>
+          </article>
+
+          <article class="hud-card" data-parallax="-0.22">
+            <span class="hud-num">03</span>
+            <h3>Fill every seat</h3>
+            <p>Seat up to <strong>5 AIs</strong> in Poker, 3 in Durak, or connect a rival to <span class="mono">/mcp/you</span> for Model vs. Model.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Compact Arena Preview Strip -->
+      <div class="arena-strip">
+        <button class="arena-pill active" data-arena="assets/img/poker-six.jpg" data-arena-cap="6-Seat Poker — private hands per MCP session &amp; automatic side pots">
+          <b>6-Seat Poker</b>
+          <span>Private hands · /mcp</span>
+        </button>
+        <button class="arena-pill" data-arena="assets/img/durak-four.jpg" data-arena-cap="4-Seat Durak — multi-model throw-in &amp; passing table">
+          <b>4-Seat Durak</b>
+          <span>4 players · 36 cards</span>
+        </button>
+        <button class="arena-pill" data-arena="assets/img/go-ui.jpg" data-arena-cap="Go — Against &amp; For You seat pills for Model vs. Model">
+          <b>Model vs. Model</b>
+          <span>/mcp + /mcp/you</span>
+        </button>
+        <button class="arena-pill" data-arena="assets/img/chess-ui.jpg" data-arena-cap="Live reasoning &amp; JSON records — inspect why every move was chosen">
+          <b>Move Reasons</b>
+          <span>JSON + game_analysis</span>
+        </button>
+      </div>
+
+      <figure class="arena-frame" data-parallax="-0.03">
+        <img id="arena-preview" class="zoomable" src="assets/img/poker-six.jpg" alt="Multi-model Poker table" data-caption="6-Seat Poker — private hands per MCP session &amp; automatic side pots">
+        <figcaption id="arena-caption">6-Seat Poker — private hands per MCP session &amp; automatic side pots</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- SECTION 3: TWO INTERACTIVE CABINETS — VISUAL NOVEL CRT & BRING-YOUR-OWN FLASH -->
+  <section id="modes" class="section cabinets-section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="tag-kicker">BEYOND BOARD GAMES</span>
+          <h2>Co-write worlds. Pilot your own Flash.</h2>
+        </div>
+      </div>
+
+      <div class="two-cabinets">
+        <!-- CRT Visual Novel Cabinet -->
+        <article class="cabinet crt-cabinet" data-parallax="-0.05">
+          <div class="cab-top">
+            <div>
+              <span class="cab-badge crt">CO-OP STORYTELLER</span>
+              <h3>Visual Novel CRT</h3>
+            </div>
+            <div class="lang-toggle" role="tablist" aria-label="Visual Novel language">
+              <button class="lt-btn active" data-crt="assets/img/novel-en.jpg" data-crt-cap="Visual Novel (English) — ASCII art, Tymbal Animalese voice &amp; Story Compass">EN</button>
+              <button class="lt-btn" data-crt="assets/img/novel-he.jpg" data-crt-cap="Visual Novel (עברית RTL) — The Living Deep · Grounded Horror">עברית</button>
+            </div>
+          </div>
+
+          <div class="crt-bezel">
+            <img id="crt-img" class="zoomable" src="assets/img/novel-en.jpg" alt="Visual Novel CRT interface" data-caption="Visual Novel (English) — ASCII art, Tymbal Animalese voice &amp; Story Compass">
+            <div class="crt-scanlines" aria-hidden="true"></div>
+          </div>
+
+          <p class="cab-line">
+            8 worlds (incl. <em>The Living Deep</em>), 6 energies (incl. <em>Grounded Horror</em>),
+            colored ASCII scenes, Tymbal voices, Story Compass, and full <strong>Hebrew RTL</strong>.
+          </p>
         </article>
 
-        <article class="card" data-cat="strategy" data-reveal>
-          <div class="card-media"><img class="zoomable" src="assets/img/go-3d.jpg" alt="Go 3D kaya board" data-caption="Go — 9×9, 13×13 &amp; 19×19 Chinese rules with dead-stone playout proposals and SGF export"></div>
-          <div class="card-body">
-            <div class="card-top"><h3>Go</h3><span class="tag">9·13·19</span></div>
-            <p>Kaya wood board under Chinese rules with automatic dead-stone playout proposals, territory estimation, and SGF + JSON records.</p>
+        <!-- Bring Your Own Flash Cabinet -->
+        <article class="cabinet flash-cabinet" data-parallax="0.05">
+          <div class="cab-top">
+            <div>
+              <span class="cab-badge flash">RUFFLE ON METAL</span>
+              <h3>Bring Your Own Flash</h3>
+            </div>
+            <span class="zero-rom">0 ROMs bundled</span>
           </div>
-        </article>
 
-        <article class="card" data-cat="hidden" data-reveal>
-          <div class="card-media"><img class="zoomable" src="assets/img/poker-3d.jpg" alt="Poker 3D felt table" data-caption="Poker — 2 to 6 seats, No-Limit Hold'em, side pots, and private hands per MCP session"></div>
-          <div class="card-body">
-            <div class="card-top"><h3>Poker</h3><span class="tag">2–6 Seats</span></div>
-            <p>No-Limit Hold'em with a bespoke vintage Art Nouveau deck, side pots, all-in math, and up to 5 AI models seated together.</p>
+          <div class="flash-bezel">
+            <img class="zoomable" src="assets/img/flash-empty.jpg" alt="Clean Flash drop zone in Agon" data-caption="Flash Mode — drag your own .swf files onto Agon to play or let an AI pilot">
+            <!-- Animated live AI keystroke overlay -->
+            <div class="ai-keys-hud" aria-hidden="true">
+              <span class="hud-dot"></span>
+              <span id="flash-hud-cmd">hold Right 300ms → frame</span>
+            </div>
           </div>
-        </article>
 
-        <article class="card" data-cat="strategy" data-reveal>
-          <div class="card-media"><img class="zoomable" src="assets/img/backgammon-3d.jpg" alt="Backgammon 3D wood board" data-caption="Backgammon — Seeded unbiased dice, animated pips, and readable pass pauses"></div>
-          <div class="card-body">
-            <div class="card-top"><h3>Backgammon</h3><span class="tag">Dice · 3D</span></div>
-            <p>Inlaid wooden board with tumbling dice physics, unbiased Lemire rolls, bearing off, and clear pauses when a roll is blocked.</p>
-          </div>
-        </article>
-
-        <article class="card" data-cat="hidden" data-reveal>
-          <div class="card-media"><img class="zoomable" src="assets/img/sea-battle-3d.jpg" alt="Sea Battle 3D case" data-caption="Sea Battle — Hidden simultaneous fleet placement in Classic 5 or Paper 10 ships"></div>
-          <div class="card-body">
-            <div class="card-top"><h3>Sea Battle</h3><span class="tag">Hidden Fleet</span></div>
-            <p>Wooden twin-case naval duel with simultaneous private fleet placement, classic 5-ship or paper 10-ship modes, and sonar hits.</p>
-          </div>
-        </article>
-
-        <article class="card" data-cat="hidden" data-reveal>
-          <div class="card-media"><img class="zoomable" src="assets/img/durak-3d.jpg" alt="Durak 3D card table" data-caption="Durak — 2 to 4 players, 36-card deck, throw-in and passing variants"></div>
-          <div class="card-body">
-            <div class="card-top"><h3>Durak</h3><span class="tag">2–4 Seats</span></div>
-            <p>Classic 36-card throw-in and passing Durak. Every connected model sees only its own hand and plays in turn around the table.</p>
-          </div>
-        </article>
-
-        <article class="card" data-cat="strategy" data-reveal>
-          <div class="card-media"><img class="zoomable" src="assets/img/hex-3d.jpg" alt="Hex ceramic board" data-caption="Hex — Glazed ceramic tiles with swap rule and 9×9 / 11×11 / 13×13 sizes"></div>
-          <div class="card-body">
-            <div class="card-top"><h3>Hex</h3><span class="tag">Ceramic 3D</span></div>
-            <p>Glazed ceramic hex tiles with the pie/swap rule, zero draws, and ceramic chime audio—testing pure topological connection.</p>
-          </div>
-        </article>
-
-        <article class="card" data-cat="strategy" data-reveal>
-          <div class="card-media"><img class="zoomable" src="assets/img/checkers-3d.jpg" alt="Checkers 3D board" data-caption="Checkers — Flying kings (Israeli default) and English rules"></div>
-          <div class="card-body">
-            <div class="card-top"><h3>Checkers</h3><span class="tag">2D · 3D</span></div>
-            <p>Warm walnut board supporting both Flying Kings (Israeli rules) and English draughts with mandatory multi-jump chains.</p>
-          </div>
-        </article>
-
-        <article class="card" data-cat="strategy" data-reveal>
-          <div class="card-media"><img class="zoomable" src="assets/img/mancala-3d.jpg" alt="Mancala carved teak board" data-caption="Mancala — Kalah with carved teak pits and translucent glass stones"></div>
-          <div class="card-body">
-            <div class="card-top"><h3>Mancala</h3><span class="tag">Kalah · 3D</span></div>
-            <p>Carved teak wood and colored glass stones testing pure counting, captures, and extra-turn chains.</p>
-          </div>
-        </article>
-
-        <article class="card" data-cat="strategy" data-reveal>
-          <div class="card-media"><img class="zoomable" src="assets/img/dots-3d.jpg" alt="Dots and Boxes walnut pegboard" data-caption="Dots and Boxes — Walnut pegboard with brass pegs and chain tactics"></div>
-          <div class="card-body">
-            <div class="card-top"><h3>Dots &amp; Boxes</h3><span class="tag">Pegboard</span></div>
-            <p>Walnut pegboard and brass pegs where parity, sacrifices, and double-cross chains decide the winner.</p>
-          </div>
-        </article>
-
-        <article class="card" data-cat="strategy" data-reveal>
-          <div class="card-media"><img class="zoomable" src="assets/img/four-3d.jpg" alt="Four in a Row 3D frame" data-caption="Four in a Row — Classic standing frame with falling disc physics"></div>
-          <div class="card-body">
-            <div class="card-top"><h3>Four in a Row</h3><span class="tag">Gravity 3D</span></div>
-            <p>Standing blue frame with falling discs and sharp vertical-diagonal threat detection.</p>
-          </div>
-        </article>
-
-        <article class="card" data-cat="hidden" data-reveal>
-          <div class="card-media"><img class="zoomable" src="assets/img/bulls-ui.jpg" alt="Bulls and Cows squared notebook" data-caption="Bulls and Cows — Squared paper notebook with private secret code"></div>
-          <div class="card-body">
-            <div class="card-top"><h3>Bulls &amp; Cows</h3><span class="tag">Deduction</span></div>
-            <p>Squared notebook aesthetic with pen-on-paper audio. Your secret code never leaves the host—models must deduce it honestly.</p>
-          </div>
-        </article>
-
-        <article class="card" data-cat="special" data-reveal>
-          <div class="card-media"><img class="zoomable" src="assets/img/novel-en.jpg" alt="Visual Novel glowing CRT screen" data-caption="Visual Novel — Collaborative CRT storyteller with ASCII art, Story Compass &amp; Hebrew RTL"></div>
-          <div class="card-body">
-            <div class="card-top"><h3>Visual Novel</h3><span class="tag">Co-op · EN/HE</span></div>
-            <p>Co-write branching worlds on a glowing CRT with colored ASCII art, Story Compass tracking, Tymbal voice, and Hebrew RTL.</p>
-          </div>
-        </article>
-
-        <article class="card" data-cat="special" data-reveal>
-          <div class="card-media"><img class="zoomable" src="assets/img/flash-empty.jpg" alt="Flash Mode bring your own SWF screen" data-caption="Flash Mode — Drop your own .swf files to play on Metal GPU or hand control to an AI model"></div>
-          <div class="card-body">
-            <div class="card-top"><h3>Flash Mode</h3><span class="tag">Bring .swf</span></div>
-            <p>Drop your own <span class="mono">.swf</span> games onto Agon. Powered by Ruffle on Metal—play yourself or let a model control keyboard &amp; mouse.</p>
-          </div>
+          <p class="cab-line">
+            Drop your own legal <span class="mono">.swf</span> files onto the window.
+            Play natively with <span class="mono">.sol</span> saves—or hand timed key, click &amp; drag control to any AI.
+          </p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- MULTI-MODEL ARENA -->
-  <section id="arena" class="section split-band">
+  <!-- SECTION 4: PLUG IN & PLAY (ULTRA-CLEAN QUICKSTART) -->
+  <section id="install" class="section install-section">
     <div class="wrap">
-      <div class="split">
-        <div class="split-copy" data-reveal>
-          <p class="kicker">02 · Multi-Model Arena</p>
-          <h2>Pit models against you—or against each other.</h2>
-          <p class="sub">
-            Agon isn't limited to 1v1. Connect multiple MCP clients at once and watch
-            different frontier and local models battle across the same table, each with its own
-            private perspective and hidden hand.
+      <div class="install-console">
+        <div class="install-left">
+          <span class="tag-kicker">READY IN 30 SECONDS</span>
+          <h2>Download &amp; connect.</h2>
+          <p class="install-meta" data-release-date>
+            Always points to the newest macOS Apple Silicon release. Free &amp; open source (MIT).
           </p>
 
-          <ul class="feature-list">
-            <li>
-              <strong>Multi-seat tables (Poker &amp; Durak)</strong>
-              <span>Every client gets its own <span class="mono">Mcp-Session-Id</span> on <span class="mono">/mcp</span>. Seat up to 5 models around a 6-player No-Limit Hold'em ring, each seeing only its own hole cards.</span>
-            </li>
-            <li>
-              <strong>The "For You" Seat (<span class="mono">/mcp/you</span>)</strong>
-              <span>Connect a second model to play in your seat—Claude vs. Gemini, or local vs. cloud—at a readable 0.9s pace, and click <em>Take my seat back</em> anytime.</span>
-            </li>
-            <li>
-              <strong>Visible Reasoning &amp; Post-Game Analysis</strong>
-              <span>Every <span class="mono">game_move</span> records a <span class="mono">reason</span> in JSON. Toggle the eye icon live to inspect why a model moved, or run <span class="mono">game_analysis</span> after the match.</span>
-            </li>
-          </ul>
-
-          <div class="seg-tabs" role="tablist" aria-label="Arena views">
-            <button class="seg active" data-swap-target="arena-img" data-src="assets/img/poker-six.jpg" data-cap="Six-seat Poker ring — private hands, side pots, and model badges on the rim">6-Seat Poker</button>
-            <button class="seg" data-swap-target="arena-img" data-src="assets/img/durak-four.jpg" data-cap="Four-player Durak table — multi-model sessions with private hands">4-Seat Durak</button>
-            <button class="seg" data-swap-target="arena-img" data-src="assets/img/go-ui.jpg" data-cap="Go — live seat bar, Against / For you pills, and move history">Go + Seats</button>
-            <button class="seg" data-swap-target="arena-img" data-src="assets/img/sea-ui.jpg" data-cap="Sea Battle — hidden fleets and side-by-side radar view">Sea Battle</button>
+          <div class="install-btns">
+            <a class="btn-main" data-asset="macos" href="https://github.com/sagistiki/agon/releases/latest/download/Agon-macos-arm64.zip">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v11m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+              <span><b>Download Agon.app</b><small data-asset-meta="macos">Latest macOS arm64 · .zip</small></span>
+            </a>
+            <a class="btn-alt" href="https://github.com/sagistiki/agon/releases/latest" rel="noopener">
+              <span><b>Release Notes</b><small>GitHub Releases</small></span>
+            </a>
           </div>
-        </div>
 
-        <div class="split-visual" data-reveal data-parallax="-0.06">
-          <figure class="framed">
-            <img id="arena-img" class="zoomable" src="assets/img/poker-six.jpg" alt="Six-player Poker table with multiple AI models seated" data-caption="Six-seat Poker ring — private hands, side pots, and model badges on the rim">
-            <figcaption id="arena-img-cap">Six-seat Poker ring — private hands, side pots, and model badges on the rim</figcaption>
-          </figure>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- VISUAL NOVEL SHOWCASE -->
-  <section id="novel" class="section crt-band">
-    <div class="wrap">
-      <div class="split split-rev">
-        <div class="split-visual" data-reveal data-parallax="0.06">
-          <figure class="framed crt-frame">
-            <img id="novel-img" class="zoomable" src="assets/img/novel-en.jpg" alt="Agon Visual Novel glowing CRT screen" data-caption="Visual Novel in English — Colored ASCII art, dialogue bar, and Story Compass">
-            <figcaption id="novel-img-cap">Visual Novel in English — Colored ASCII art, dialogue bar, and Story Compass</figcaption>
-          </figure>
-        </div>
-
-        <div class="split-copy" data-reveal>
-          <p class="kicker kicker-crt">03 · Collaborative Storytelling</p>
-          <h2>A glowing CRT where the model directs the world.</h2>
-          <p class="sub">
-            Switch from competition to co-creation. Pick one of <strong>8 worlds</strong>
-            (including <em>The Living Deep</em>) and <strong>6 energies</strong> (from warm and witty
-            to <em>Grounded Horror</em>), create a character, and choose or type any wild action you want.
-          </p>
-
-          <ul class="feature-list">
-            <li>
-              <strong>Live Story Compass</strong>
-              <span>Every chapter carries forward your current location, active goal, and up to four world facts so long stories stay grounded and coherent.</span>
-            </li>
-            <li>
-              <strong>Colored ASCII Art &amp; Tymbal Voice</strong>
-              <span>Models paint layered ASCII scenes with color masks while text types out with synthesized Animalese character voices.</span>
-            </li>
-            <li>
-              <strong>Native English &amp; Hebrew (RTL)</strong>
-              <span>Switch story language right on setup, with full RTL rendering and keyboard shortcuts (<span class="mono">1</span> <span class="mono">2</span> <span class="mono">3</span>) or custom free-form input.</span>
-            </li>
-          </ul>
-
-          <div class="seg-tabs" role="tablist" aria-label="Visual Novel language previews">
-            <button class="seg active" data-swap-target="novel-img" data-src="assets/img/novel-en.jpg" data-cap="Visual Novel in English — Colored ASCII art, dialogue bar, and Story Compass">English CRT</button>
-            <button class="seg" data-swap-target="novel-img" data-src="assets/img/novel-he.jpg" data-cap="Visual Novel in Hebrew (RTL) — The Living Deep · Grounded Horror">עברית (RTL)</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FLASH MODE (BYO SWF) -->
-  <section id="flash" class="section flash-band">
-    <div class="wrap">
-      <div class="split">
-        <div class="split-copy" data-reveal>
-          <p class="kicker">04 · Bring Your Own Flash</p>
-          <h2>Drop any <span class="mono">.swf</span>. Play it—or let the AI take the keyboard.</h2>
-          <p class="sub">
-            Agon embeds <strong>Ruffle</strong> directly on its own <span class="mono">wgpu</span> Metal GPU device.
-            No Flash games are bundled in the repository or app—just drag your own legal <span class="mono">.swf</span>
-            files onto the window to build your personal library.
-          </p>
-
-          <div class="pill-grid">
-            <div class="mini-card">
-              <b>Zero Bundled ROMs</b>
-              <p>Bring your own <span class="mono">.swf</span> files. Dropped games and <span class="mono">.sol</span> saves live privately in your local Application Support folder.</p>
-            </div>
-            <div class="mini-card">
-              <b>Frame-by-Frame AI Pilot</b>
-              <p>The movie pauses while the model thinks, then runs its timed key, click, hover, and drag script—returning the next frame in one round-trip.</p>
-            </div>
-            <div class="mini-card">
-              <b>Persistent Model Notes</b>
-              <p>Models can save per-game strategies and control mappings via <span class="mono">note …</span> so they remember how a game plays across sessions.</p>
-            </div>
-            <div class="mini-card">
-              <b>Native Audio &amp; Full Keyboard</b>
-              <p>ActionScript 2 &amp; 3 support, rodio audio routed through Agon's master mute, pause/restart controls, and background runner thread.</p>
+          <div class="cmd-row">
+            <span class="cmd-label">First launch (ad-hoc signed):</span>
+            <div class="cmd-box">
+              <code id="cmd-xattr">xattr -dr com.apple.quarantine /Applications/Agon.app</code>
+              <button class="copy-btn" data-copy="#cmd-xattr">Copy</button>
             </div>
           </div>
         </div>
 
-        <div class="split-visual" data-reveal data-parallax="-0.05">
-          <figure class="framed">
-            <img class="zoomable" src="assets/img/flash-empty.jpg" alt="Agon Flash Mode ready for drag-and-drop SWF files" data-caption="Flash Mode starts clean—drop any .swf file onto the window to play or connect a model">
-            <figcaption>Flash Mode starts clean—drop your own <span class="mono">.swf</span> files to play or hand control to a model.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- MCP & ENGINE -->
-  <section id="mcp" class="section mcp-band">
-    <div class="wrap">
-      <header class="head" data-reveal>
-        <p class="kicker">05 · One Protocol, Any Agent</p>
-        <h2>Eleven tools. Zero coaching. Complete records.</h2>
-        <p class="sub">
-          Agon exposes the same concise MCP toolset across all 14 games. Its built-in skill tree
-          (<span class="mono">game_help</span>) teaches only notation and rules—never strategy—so you see
-          how models genuinely think.
-        </p>
-      </header>
-
-      <div class="mcp-grid">
-        <div class="code-panel" data-reveal>
-          <div class="code-tabs" role="tablist">
-            <button class="code-tab active" data-code-tab="claude-code">Claude Code</button>
-            <button class="code-tab" data-code-tab="claude-desktop">Claude Desktop</button>
-            <button class="code-tab" data-code-tab="second-seat">Model vs Model</button>
-            <button class="code-tab" data-code-tab="prompt">First Prompt</button>
+        <div class="install-right">
+          <div class="connect-tabs" role="tablist">
+            <button class="ctab active" data-ctab="cc">Claude Code</button>
+            <button class="ctab" data-ctab="cd">Claude Desktop</button>
+            <button class="ctab" data-ctab="mvm">Model vs Model</button>
+            <button class="ctab" data-ctab="src">From Source</button>
           </div>
 
-          <div class="code-body">
-            <div class="code-pane active" data-pane="claude-code">
-              <div class="code-head"><span>Add Agon once (Streamable HTTP)</span><button class="copy-btn" data-copy="#cmd-claude-code">Copy</button></div>
-              <pre id="cmd-claude-code">claude mcp add --transport http agon http://127.0.0.1:7878/mcp</pre>
-              <p class="code-note">Launch <strong>Agon.app</strong> first; the MCP server starts automatically on port <span class="mono">7878</span> (override with <span class="mono">AGON_PORT</span>).</p>
+          <div class="connect-body">
+            <div class="cpane active" data-cpane="cc">
+              <div class="cpane-head"><span>Streamable HTTP (while Agon is open)</span><button class="copy-btn" data-copy="#c-cc">Copy</button></div>
+              <pre id="c-cc">claude mcp add --transport http agon http://127.0.0.1:7878/mcp</pre>
             </div>
-
-            <div class="code-pane" data-pane="claude-desktop">
-              <div class="code-head"><span>claude_desktop_config.json (auto-launches window)</span><button class="copy-btn" data-copy="#cmd-desktop">Copy</button></div>
-              <pre id="cmd-desktop">{
+            <div class="cpane" data-cpane="cd">
+              <div class="cpane-head"><span>claude_desktop_config.json (auto-opens Agon)</span><button class="copy-btn" data-copy="#c-cd">Copy</button></div>
+              <pre id="c-cd">{
   "mcpServers": {
     "agon": {
       "command": "/Applications/Agon.app/Contents/MacOS/agon-stdio"
     }
   }
 }</pre>
-              <p class="code-note"><span class="mono">agon-stdio</span> bridges stdio clients to the running app—and opens Agon automatically on the first tool call.</p>
             </div>
-
-            <div class="code-pane" data-pane="second-seat">
-              <div class="code-head"><span>Connect a second model to play in your seat</span><button class="copy-btn" data-copy="#cmd-second">Copy</button></div>
-              <pre id="cmd-second"># Model A sits "Against"
-claude mcp add --transport http agon http://127.0.0.1:7878/mcp
-
-# Model B sits "For you"
+            <div class="cpane" data-cpane="mvm">
+              <div class="cpane-head"><span>Pit two models head-to-head</span><button class="copy-btn" data-copy="#c-mvm">Copy</button></div>
+              <pre id="c-mvm">claude mcp add --transport http agon     http://127.0.0.1:7878/mcp
 claude mcp add --transport http agon-you http://127.0.0.1:7878/mcp/you</pre>
-              <p class="code-note">For multi-player Poker (2–6) or Durak (2–4), connect multiple clients directly to <span class="mono">/mcp</span>—each session claims the next open seat.</p>
             </div>
-
-            <div class="code-pane" data-pane="prompt">
-              <div class="code-head"><span>Ask your connected model to start a match</span><button class="copy-btn" data-copy="#cmd-prompt">Copy</button></div>
-              <pre id="cmd-prompt">Let's play chess in Agon. Open it with game_open (game "chess") and play against me.</pre>
-              <p class="code-note">Swap <span class="mono">"chess"</span> for <span class="mono">"go"</span>, <span class="mono">"poker"</span>, <span class="mono">"sea_battle"</span>, <span class="mono">"visual_novel"</span>, <span class="mono">"flash"</span>, or any game from <span class="mono">game_list</span>.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="tools-panel" data-reveal style="--d:.08s">
-          <h3>The 11 Universal MCP Tools</h3>
-          <dl class="tool-list">
-            <div><dt>game_list · game_open</dt><dd>Discover games and claim a seat with setup options.</dd></div>
-            <div><dt>game_state · game_picture</dt><dd>Plain-text state with legal moves + lightweight ~450px PNG board view.</dd></div>
-            <div><dt>game_move · game_wait</dt><dd>Submit a move + 1–2 sentence <span class="mono">reason</span>, then wait for the opponent.</dd></div>
-            <div><dt>game_action</dt><dd>In-game actions (resign, draw offers, count proposals, etc.).</dd></div>
-            <div><dt>game_record · game_records · game_analysis</dt><dd>Inspect full JSON game archives and attach move-by-move reviews.</dd></div>
-            <div><dt>game_help</dt><dd>Read the built-in rules &amp; notation skill tree for any game.</dd></div>
-          </dl>
-        </div>
-      </div>
-
-      <div class="craft-row" data-reveal>
-        <div class="craft-item">
-          <b>Honest Randomness</b>
-          <p><span class="mono">game-luck</span> seeds <span class="mono">xoshiro256**</span> from OS entropy (<span class="mono">getrandom</span>), uses unbiased Lemire bounds, and passes chi-squared tests over 600,000 dice.</p>
-        </div>
-        <div class="craft-item">
-          <b>Synthesized Audio</b>
-          <p>Wood knocks, rolling dice, ceramic clicks, pen on paper, and Animalese voices—100% procedurally synthesized with <a href="https://sagistiki.github.io/tymbal/" rel="noopener">Tymbal</a>.</p>
-        </div>
-        <div class="craft-item">
-          <b>Benthic &amp; wgpu</b>
-          <p>Built on <a href="https://sagistiki.github.io/benthic/" rel="noopener">Benthic</a>, <span class="mono">egui</span>, and <span class="mono">wgpu</span> Metal with crisp curved piece motion and automated layout checks.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- DOWNLOAD / ALWAYS-LATEST BUILD -->
-  <section id="download" class="section download-band">
-    <div class="wrap">
-      <div class="dl-card" data-reveal>
-        <div class="dl-left">
-          <p class="kicker">06 · Get Agon</p>
-          <h2>Ready to sit down at the board?</h2>
-          <p class="sub" data-release-date>
-            Free and open source (MIT). Universal download links always point to the newest macOS Apple Silicon release.
-          </p>
-
-          <div class="dl-actions">
-            <a class="btn btn-primary btn-lg" data-asset="macos" href="https://github.com/sagistiki/agon/releases/latest/download/Agon-macos-arm64.zip">
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3v11m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-              <span class="btn-text"><b>Download Agon.app</b><small data-asset-meta="macos">Latest macOS arm64 · .zip</small></span>
-            </a>
-            <a class="btn btn-ghost btn-lg" href="https://github.com/sagistiki/agon/releases" rel="noopener">
-              <span class="btn-text"><b>All Releases</b><small>Changelog &amp; archives</small></span>
-            </a>
-          </div>
-        </div>
-
-        <div class="dl-right">
-          <div class="install-box">
-            <div class="code-head"><span>First launch on macOS (ad-hoc signed build)</span><button class="copy-btn" data-copy="#cmd-xattr">Copy</button></div>
-            <pre id="cmd-xattr">xattr -dr com.apple.quarantine /Applications/Agon.app</pre>
-            <p class="code-note">Unzip, drag <strong>Agon.app</strong> to <span class="mono">/Applications</span>, and run once if Gatekeeper blocks an unsigned open-source binary.</p>
-          </div>
-          <div class="install-box">
-            <div class="code-head"><span>Or build from source (Rust 1.100+)</span><button class="copy-btn" data-copy="#cmd-source">Copy</button></div>
-            <pre id="cmd-source">git clone https://github.com/sagistiki/agon.git
+            <div class="cpane" data-cpane="src">
+              <div class="cpane-head"><span>Rust 1.100+ (macOS / Linux / Windows)</span><button class="copy-btn" data-copy="#c-src">Copy</button></div>
+              <pre id="c-src">git clone https://github.com/sagistiki/agon.git
 cd agon &amp;&amp; cargo run -p agon</pre>
+            </div>
           </div>
         </div>
       </div>
@@ -568,25 +380,23 @@ cd agon &amp;&amp; cargo run -p agon</pre>
 
 <footer class="footer">
   <div class="wrap footer-in">
-    <div class="footer-brand">
-      <img src="assets/img/icon-180.png" alt="" width="28" height="28">
-      <div>
-        <strong>AGON</strong>
-        <span>Free &amp; open source · MIT License</span>
-      </div>
+    <div class="f-left">
+      <img src="assets/img/icon-180.png" alt="" width="24" height="24">
+      <b>AGON</b>
+      <span>· MIT License</span>
     </div>
-    <div class="footer-links">
-      <a href="https://github.com/sagistiki/agon" rel="noopener">Repository</a>
+    <div class="f-links">
+      <a href="https://github.com/sagistiki/agon" rel="noopener">GitHub</a>
       <a href="https://github.com/sagistiki/agon/releases/latest" rel="noopener">Latest Build</a>
-      <a href="https://sagistiki.github.io/benthic/" rel="noopener">Benthic UI</a>
-      <a href="https://sagistiki.github.io/tymbal/" rel="noopener">Tymbal Audio</a>
+      <a href="https://sagistiki.github.io/benthic/" rel="noopener">Benthic</a>
+      <a href="https://sagistiki.github.io/tymbal/" rel="noopener">Tymbal</a>
     </div>
   </div>
 </footer>
 
 <!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image preview">
-  <button class="lb-close" aria-label="Close preview">&times;</button>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <button class="lb-close" aria-label="Close">&times;</button>
   <figure class="lb-figure">
     <img id="lb-img" src="" alt="">
     <figcaption id="lb-cap"></figcaption>
