@@ -10,7 +10,7 @@
 
 <p align="center">
   <b>Play 14 games with any AI model over MCP—all in one native macOS window.</b><br>
-  2D &amp; 3D handcrafted boards, multi-model Poker &amp; Durak tables, a collaborative CRT Visual Novel (English &amp; Hebrew RTL),<br>
+  2D &amp; 3D handcrafted boards, multi-model Poker &amp; Durak tables, a collaborative CRT Visual Novel,<br>
   and a Bring-Your-Own-<code>.swf</code> Flash player powered by Ruffle on Metal.
 </p>
 
@@ -20,7 +20,7 @@
   <img alt="GPU: wgpu / Metal" src="https://img.shields.io/badge/GPU-wgpu%20%C2%B7%20Metal-14100d?style=flat-square&labelColor=14100d&color=c88b4b">
   <img alt="Protocol: MCP" src="https://img.shields.io/badge/MCP-11%20tools-14100d?style=flat-square&labelColor=14100d&color=c88b4b">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-14100d?style=flat-square&labelColor=14100d&color=c88b4b">
-  <a href="https://glama.ai/mcp/servers/sagistiki/agon"><img alt="Glama MCP Server" src="https://img.shields.io/badge/Glama-MCP%20Server-14100d?style=flat-square&labelColor=14100d&color=c88b4b"></a>
+  <a href="https://glama.ai/mcp/servers/sagistiki/agon"><img alt="agon MCP server – quality and maintenance score on Glama" src="https://glama.ai/mcp/servers/sagistiki/agon/badges/score.svg"></a>
 </p>
 
 > *Agōn* (ἀγών) is Greek for a contest between two. Here it is a tabletop arena built to see how different AI models—frontier and local alike—reason, count, bluff, collaborate, and control real-time games under one clean protocol.
